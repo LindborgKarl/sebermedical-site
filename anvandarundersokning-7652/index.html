@@ -29,6 +29,10 @@ header{background:var(--surface);border-bottom:1px solid var(--line)}
 main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
 .intro h1{font-size:clamp(1.7rem,5vw,2.4rem)}
 .intro p{color:var(--muted);font-size:1.05rem;margin:12px 0 0;max-width:62ch}
+.assure{margin-top:20px;padding:16px 18px;border-radius:var(--r);background:var(--wash);border-left:3px solid var(--accent)}
+.assure h2{font-size:1.05rem;line-height:1.3;margin:0}
+.assure p{margin:6px 0 0;color:var(--ink);font-size:.97rem}
+.q-note{margin:22px 0 -8px;font-style:italic;color:var(--muted);font-size:.97rem;max-width:62ch}
 .progress{margin:28px 0 8px}
 .progress-top{display:flex;justify-content:space-between;gap:12px;font:500 .74rem/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .progress-top b{color:var(--accent);font-weight:500}
@@ -124,7 +128,11 @@ textarea{min-height:120px;resize:vertical}
   <div id="survey">
     <section class="intro">
       <h1>Hjälp oss göra Funktion:Sår bättre</h1>
-      <p>Er enhet testar just nu Funktion:Sår. Vi vill förstå hur sårbehandlingen ser ut i din vardag och varför verktyget används – eller inte används. Det finns inga rätta svar, och ärliga svar hjälper oss mest. Svaren är anonyma och tar cirka 6 minuter.</p>
+      <p>Er enhet testar just nu Funktion:Sår. Vi vill förstå hur sårbehandlingen ser ut i din vardag och varför verktyget används – eller inte används. Det finns inga rätta svar, och ärliga svar hjälper oss mest. Svaren är anonyma och tar cirka 8 minuter.</p>
+      <div class="assure">
+        <h2>Det här är ingen granskning av dig</h2>
+        <p>Vi utvärderar inte enskilda medarbetare, utan hur arbetssätt och förutsättningar fungerar i er organisation. Ingen kan se vem som har svarat vad, och svaren redovisas bara samlat. Skriv gärna precis som det är – även det som känns obekvämt att säga är värdefullt för oss.</p>
+      </div>
     </section>
     <div class="progress" aria-live="polite">
       <div class="progress-top"><b id="p-step">Steg 1 av 4</b><span id="p-name"></span></div>
@@ -151,6 +159,8 @@ textarea{min-height:120px;resize:vertical}
       {id:'roll',t:'Vilken är din roll?',o:['Sjuksköterska / distriktssköterska','Undersköterska','Annan'],other:{on:'Annan',id:'roll_annan',label:'Ange roll'}},
       {id:'patienter_vecka',t:'Hur många patienter med sår har du ansvar för en vanlig vecka?',o:['0','1–3','4–10','11–20','Fler än 20']},
       {id:'andel_tid',t:'Hur stor del av din arbetstid går till sårbehandling, inklusive dokumentation?',o:['Under 10 %','10–25 %','26–50 %','Över 50 %','Vet inte']},
+      {id:'rutin_foto',t:'I din vanliga rutin, utan Funktion:Sår – hur ofta fotograferar du såret?',o:['Vid varje behandlingstillfälle','Regelbundet, t.ex. en gång i veckan','Bara när såret förändras eller vid behov','Sällan eller aldrig']},
+      {id:'rutin_matning',t:'I din vanliga rutin, utan Funktion:Sår – hur ofta mäter du såret?',o:['Vid varje behandlingstillfälle','Regelbundet, t.ex. en gång i veckan','Bara när såret förändras eller vid behov','Sällan eller aldrig']},
       {id:'mangd_sarbehandling',t:'Hur upplever du mängden sårbehandling i dag?',o:['Hanterbar – jag har utrymme att förbättra arbetssättet','Hanterbar – men inget utrymme för något nytt','För mycket – svårt att hinna med det som redan ska göras']},
       {id:'hinner_med',t:'Hur ofta hinner du med det du ska under ett arbetspass?',o:['Alltid','Oftast','Ibland','Sällan','Aldrig']}
     ]},
@@ -173,8 +183,10 @@ textarea{min-height:120px;resize:vertical}
         ['7l','Jag är osäker på vad som gäller kring samtycke och patientdata'],
         ['7m','Mina kollegor efterfrågar att vi använder verktyget'],
         ['7n','Jag har inte utrymme att lära mig något nytt just nu'],
-        ['7o','Testperioden känns för kort för att det ska vara värt att komma igång']
+        ['7o','Testperioden känns för kort för att det ska vara värt att komma igång'],
+        ['7p','Det är krångligt att manuellt lägga in sårets tidigare storlek']
       ]},
+      {id:'synligt_arbete',note:'Med Funktion:Sår blir bilder och läkningsresultat synliga över tid. Det är helt naturligt att ha olika känslor inför det.',t:'Hur känns det för dig att bilder och resultat från din sårbehandling blir synliga för andra?',o:['Bra – det visar det arbete vi gör','Det spelar ingen större roll för mig','Lite obekvämt','Så obekvämt att jag ibland hellre låter bli att ta bild','Vet inte']},
       {id:'storsta_skal',t:'Vilket är det enskilt största skälet till att du inte använder Funktion:Sår oftare?',o:['Jag ser inte tillräcklig nytta','Det är för krångligt','Jag har inte tid','Det passar inte vårt arbetssätt/journalsystem','Teknik eller utrustning saknas/fungerar inte','Det är inte bestämt att vi ska använda det','Jag använder det redan så ofta som behövs','Annat'],other:{on:'Annat',id:'storsta_skal_annat',label:'Ange skäl'}},
       {id:'tid_per_bild',t:'Ungefär hur lång tid tar det att fotografera ett sår i Funktion:Sår?',o:['Under 1 min','1–2 min','3–5 min','Mer än 5 min','Vet inte']},
       {id:'max_tid_per_bild',t:'Hur mycket tid skulle du maximalt kunna lägga per bild för att det ska kännas rimligt?',o:['Under 10 sek','Upp till 30 sek','Upp till 2 min','Mer än 2 min, om nyttan är tydlig']}
@@ -196,15 +208,15 @@ textarea{min-height:120px;resize:vertical}
       qn++;
       const num=qn+'. ';
       if(q.text){
-        return `<div class="q" data-q="${q.id}"><label class="qt" for="${q.id}">${num}${esc(q.t)} <span class="opt-hint">(frivillig)</span></label>
-          <textarea id="${q.id}" name="${q.id}" maxlength="1000" rows="4"></textarea><div class="count"><span>0</span> / 1 000</div></div>`;
+        return `<div class="q" data-q="${q.id}"><label class="qt" for="${q.id}">${num}${esc(q.t)} <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="${q.id}" name="${q.id}" maxlength="1000" rows="4" required></textarea><div class="count"><span>0</span> / 1 000</div><div class="err">Skriv ett svar.</div></div>`;
       }
       if(q.matrix){
         const head=`<div class="mx-head" aria-hidden="true"><div></div>${SCALE_LABEL.map(l=>`<div>${esc(l)}</div>`).join('')}</div>`;
-        const rows=q.matrix.map(([k,st])=>{
+        const rows=q.matrix.map(([k,st],ri)=>{const lab=qn+'abcdefghijklmnopqrstuvwxyz'[ri];
           const name='p'+k;
           return `<div class="mx-row" role="radiogroup" aria-labelledby="st-${k}" data-row="${name}">
-            <div class="mx-st" id="st-${k}"><span>${k}</span>${esc(st)}</div>
+            <div class="mx-st" id="st-${k}"><span>${lab}</span>${esc(st)}</div>
             <div class="scale">${SCALE.map((v,i)=>`<label class="pill"><input type="radio" name="${name}" value="${esc(v)}" aria-label="${esc(SCALE_LABEL[i])}">${v==='Vet inte'?'<span class="vt">Vet inte</span>':`<b>${v}</b>`}</label>`).join('')}</div>
             <div class="ends" aria-hidden="true"><span>Stämmer inte alls</span><span>Stämmer helt</span></div>
           </div>`;
@@ -214,8 +226,8 @@ textarea{min-height:120px;resize:vertical}
       }
       const opts=q.o.map(o=>`<label class="choice"><input type="radio" name="${q.id}" value="${esc(o)}"><span class="dot"></span><span>${esc(o)}</span></label>`).join('');
       const other=q.other?`<div class="other" hidden data-other-for="${q.id}"><input type="text" name="${q.other.id}" maxlength="200" placeholder="${esc(q.other.label)}" aria-label="${esc(q.other.label)}"></div>`:'';
-      return `<fieldset class="q" data-q="${q.id}"><legend>${num}${esc(q.t)} <span class="req" aria-hidden="true">*</span></legend>
-        <div class="choices">${opts}</div>${other}<div class="err">Välj ett alternativ.</div></fieldset>`;
+      return `${q.note?`<p class="q-note">${esc(q.note)}</p>`:''}<fieldset class="q" data-q="${q.id}"><legend>${num}${esc(q.t)} <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices">${opts}</div>${other}<div class="err" data-default="Välj ett alternativ.">Välj ett alternativ.</div></fieldset>`;
     }).join('');
     const last=si===STEPS.length-1;
     return `<section class="step${si===0?' active':''}" data-step="${si}" aria-label="Steg ${si+1}: ${esc(s.title)}">
@@ -248,21 +260,27 @@ textarea{min-height:120px;resize:vertical}
       const row=t.closest('.mx-row');if(row)row.classList.remove('invalid');
     }
   });
-  form.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){e.target.nextElementSibling.firstElementChild.textContent=e.target.value.length.toLocaleString('sv-SE')}});
+  form.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){e.target.nextElementSibling.firstElementChild.textContent=e.target.value.length.toLocaleString('sv-SE')}const q=e.target.closest('.q');if(q&&q.classList.contains('invalid'))validate(q);});
 
   function validate(fs){
     let ok=true;
     if(fs.hasAttribute('data-matrix')){
       fs.querySelectorAll('.mx-row').forEach(r=>{const has=!!r.querySelector('input:checked');r.classList.toggle('invalid',!has);if(!has)ok=false;});
     }else if(fs.tagName==='FIELDSET'){
+      const err=fs.querySelector(':scope>.err');
       ok=!!fs.querySelector('.choices input:checked');
+      err.textContent=err.dataset.default;
+      const box=fs.querySelector('.other');
+      if(ok&&box&&!box.hidden&&!box.querySelector('input').value.trim()){ok=false;err.textContent='Fyll i textfältet.';}
+    }else{
+      ok=!!fs.querySelector('textarea').value.trim();
     }
     fs.classList.toggle('invalid',!ok);
     return ok;
   }
   function validateStep(i){
-    const bad=[...steps[i].querySelectorAll('fieldset.q')].filter(fs=>!validate(fs));
-    if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});const f=bad[0].querySelector('.mx-row.invalid input, input');if(f)f.focus({preventScroll:true});}
+    const bad=[...steps[i].querySelectorAll('.q')].filter(fs=>!validate(fs));
+    if(bad.length){bad[0].scrollIntoView({behavior:'smooth',block:'center'});const box=bad[0].querySelector('.other:not([hidden]) input');const f=(bad[0].querySelector('.choices input:checked')&&box)||bad[0].querySelector('.mx-row.invalid input, input, textarea');if(f)f.focus({preventScroll:true});}
     return !bad.length;
   }
   form.addEventListener('click',e=>{
