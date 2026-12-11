@@ -303,6 +303,8 @@ textarea{min-height:120px;resize:vertical}
     const token=(await tr.json()).access_token;
     const r=await fetch(API+'/wix-data/v2/items',{method:'POST',headers:{Authorization:token,'Content-Type':'application/json'},body:JSON.stringify({dataCollectionId:COLLECTION,dataItem:{data}})});
     if(!r.ok)throw new Error('insert '+r.status);
+    // Avisering: ett formulärsvar utan personuppgifter (bara enkätsidans kod) gör att Wix mejlar ett meddelande om nytt svar.
+    try{await fetch(API+'/form-submission-service/v4/submissions',{method:'POST',headers:{Authorization:token,'Content-Type':'application/json'},body:JSON.stringify({submission:{formId:'85adb1ff-97fc-4f14-a60d-d55ca6433b19',submissions:{enkatsida_ee9b:PAGE_CODE}}})});}catch(x){}
   }
   let sending=false;
   form.addEventListener('submit',async e=>{
